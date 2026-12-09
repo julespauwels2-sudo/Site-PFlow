@@ -7,6 +7,7 @@ Bloc « Ils l'utilisent déjà » (réels verticaux 9:16) :
   cookies-an-nou.mp4   + cookies-an-nou.webp   (en place le 12/11/2026)
   mexico.mp4           + mexico.webp     (en place le 12/11/2026)
   ag-pizza.mp4         + ag-pizza.webp   (en place le 12/11/2026)
+  bunbo.mp4            + bunbo.webp      (en place le 09/12/2026, réel motion design)
 
 Bloc « Avec PFlow, c'est simple » (vidéo de démo Mint Bun, en boucle, sans son) :
   parcours.mp4         + parcours.webp   (faite avec Remotion : voir video-demo/LISEZMOI.md)
