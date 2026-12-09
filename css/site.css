@@ -195,8 +195,8 @@ h3{font-size:1.05rem;font-weight:800;line-height:1.3;}
 .livraison p.zone{font-size:1.12rem;font-weight:800;line-height:1.45;max-width:34ch;}
 .livraison .pill{margin-bottom:var(--e3);}
 
-/* ---------- 6. preuves : 3 réels en grille ---------- */
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e2);}
+/* ---------- 6. preuves : 4 réels en grille (2 × 2 sur téléphone, 4 de front sur ordinateur) ---------- */
+.reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2);}
 .reel .video{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--carte);}
 .reel .video video,.reel .video img{width:100%;height:100%;object-fit:cover;}
 .reel .lecture{position:absolute;inset:0;display:grid;place-items:center;background:transparent;border:0;cursor:pointer;z-index:2;}
@@ -343,7 +343,7 @@ body.avec-barre{padding-bottom:calc(80px + env(safe-area-inset-bottom));}
   :root{--cote:32px;--bloc:104px;--carte-pad:28px;}
   .haut .actions{flex-direction:row;align-items:center;}
   .haut .actions .btn-large{width:auto;}
-  .reels{gap:var(--e4);max-width:720px;}
+  .reels{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e4);max-width:960px;}
   .reel figcaption{font-size:1rem;}
   .legal dl{grid-template-columns:minmax(180px,240px) 1fr;}
   .legal dt{margin-top:0;}
