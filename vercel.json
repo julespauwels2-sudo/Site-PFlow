@@ -20,6 +20,22 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "destination": "https://order.pflow.fr/restos?accueil=1"
+    },
+    {
+      "source": "/_r/fonts/:f*",
+      "destination": "https://order.pflow.fr/fonts/:f*"
+    },
+    {
+      "source": "/_r/img/:f*",
+      "destination": "https://order.pflow.fr/img/:f*"
+    },
+    {
+      "source": "/_r/js/:f*",
+      "destination": "https://order.pflow.fr/js/:f*"
+    },
+    {
       "source": "/reviews",
       "destination": "https://pflow-automation.julespls.chatgpt.site/reviews"
     },
