@@ -3,12 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/",
-      "destination": "https://order.pflow.fr/manger",
+      "source": "/:slug(bunbo|mexico|ag-pizza|cookies-an-nou)",
+      "destination": "https://order.pflow.fr/nouveau/:slug",
       "permanent": false
     },
     {
-      "source": "/:slug(bunbo|mexico|ag-pizza|cookies-an-nou)",
+      "source": "/manger",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/nouveau/:slug",
       "destination": "https://order.pflow.fr/nouveau/:slug",
       "permanent": false
     },
@@ -29,6 +34,34 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://order.pflow.fr/manger"
+    },
+    {
+      "source": "/css/accueil-v3.css",
+      "destination": "https://order.pflow.fr/css/accueil-v3.css"
+    },
+    {
+      "source": "/js/config.js",
+      "destination": "https://order.pflow.fr/js/config.js"
+    },
+    {
+      "source": "/js/accueil-v3.js",
+      "destination": "https://order.pflow.fr/js/accueil-v3.js"
+    },
+    {
+      "source": "/js/accueil-v3-restos.js",
+      "destination": "https://order.pflow.fr/js/accueil-v3-restos.js"
+    },
+    {
+      "source": "/js/vendor/leaflet/:f*",
+      "destination": "https://order.pflow.fr/js/vendor/leaflet/:f*"
+    },
+    {
+      "source": "/img/site/:f*",
+      "destination": "https://order.pflow.fr/img/site/:f*"
+    },
     {
       "source": "/reviews",
       "destination": "https://pflow-automation.julespls.chatgpt.site/reviews"
@@ -69,6 +102,15 @@
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=31536000"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(self)"
         }
       ]
     },
