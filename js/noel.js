@@ -27,6 +27,21 @@
     return svg('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">' + t.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="' + c + '"/>'; }).join("") + '</svg>');
   }
 
+  var CADEAU = svg('<svg xmlns="http://www.w3.org/2000/svg" width="60" height="62" viewBox="0 0 60 62"><path d="M30 16c-4-9-16-12-17-5-1 6 10 6 17 5zm0 0c4-9 16-12 17-5 1 6-10 6-17 5z" fill="#FFD23F" stroke="#0A1236" stroke-width="2.2" stroke-linejoin="round"/><rect x="6" y="16" width="48" height="13" rx="3" fill="#FF4FB5" stroke="#0A1236" stroke-width="2.2"/><rect x="10" y="29" width="40" height="29" rx="3" fill="#FF4FB5" stroke="#0A1236" stroke-width="2.2"/><rect x="26" y="16" width="8" height="42" fill="#FFD23F" stroke="#0A1236" stroke-width="2.2"/><path d="M14 33v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>');
+  var NEIGE_BTN = svg('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="16" viewBox="0 0 120 16" preserveAspectRatio="none"><path d="M2 12C2 5 8 3 14 5c4-4 12-4 16 0 5-3 12-3 16 1 5-4 13-4 18 0 4-3 11-3 15 1 5-4 13-3 17 1 4-3 11-2 13 2 4 0 7 3 7 6 0 2-3 3-6 2-2 2-6 2-8 0-3 2-7 2-9 0-3 2-7 2-10 0-3 2-7 2-10 0-3 2-7 2-10 0-3 2-7 2-10 0-3 2-7 2-10 0-3 2-7 2-10 0C4 14 2 13 2 12z" fill="#fff" stroke="#0A1236" stroke-width="1.6" stroke-linejoin="round"/></svg>');
+  function sapin(x, h, deco) {
+    var w = h * .62, y = 56 - h;
+    return '<path d="M' + x + ' ' + y + 'l' + (w / 2) + ' ' + (h * .82) + 'h-' + w + 'z" fill="#0A1236"/><rect x="' + (x - 3) + '" y="' + (56 - h * .18) + '" width="6" height="' + (h * .18) + '" fill="#0A1236"/>' +
+      '<path d="M' + x + ' ' + (y - 5) + 'l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#FFD23F"/>' +
+      deco.map(function (d) { return '<circle cx="' + (x + d[0] * w / 2) + '" cy="' + (y + d[1] * h * .82) + '" r="2.6" fill="' + d[2] + '"/>'; }).join("");
+  }
+  var FORET = svg('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="56" viewBox="0 0 300 56">' +
+    sapin(40, 46, [[-.3, .55, "#FF4FB5"], [.35, .8, "#2AABFF"], [.1, .3, "#FFD23F"]]) +
+    sapin(74, 30, [[.2, .6, "#2BC37A"], [-.3, .85, "#FF4FB5"]]) +
+    sapin(190, 38, [[.3, .5, "#FFD23F"], [-.35, .8, "#2AABFF"]]) +
+    sapin(228, 52, [[-.2, .4, "#FF4FB5"], [.4, .75, "#2BC37A"], [-.45, .9, "#FFD23F"]]) + '</svg>');
+  var FLOCON = '<svg viewBox="-1 -1 26 26" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><g stroke="rgba(10,18,54,.32)" stroke-width="4.2"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 3.6l3 2.4 3-2.4M9 20.4l3-2.4 3 2.4M3.6 10.6l3.4-.6-1-3.6M20.4 13.4l-3.4.6 1 3.6M3.6 13.4l3.4.6-1 3.6M20.4 10.6l-3.4-.6 1-3.6"/></g><g stroke="#fff" stroke-width="2.2"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 3.6l3 2.4 3-2.4M9 20.4l3-2.4 3 2.4M3.6 10.6l3.4-.6-1-3.6M20.4 13.4l-3.4.6 1 3.6M3.6 13.4l3.4.6-1 3.6M20.4 10.6l-3.4-.6 1-3.6"/></g></g></svg>';
+
   var css =
     /* guirlande sous l'en-tête (annuaire : .tete ; restaurateurs : .entete) */
     "html.noel .tete,html.noel .entete{position:relative}" +
@@ -42,20 +57,43 @@
     /* houx sur le coin du ticket */
     "html.noel .hv-ticket::before,html.noel .haut .ticket-ombre::before{content:'';position:absolute;left:-22px;top:-24px;width:74px;height:51px;background:" + HOUX + " no-repeat center/contain;z-index:3;pointer-events:none;transform:rotate(-14deg)}" +
     "html.noel .haut .ticket-ombre{position:relative}" +
-    /* neige légère dans le haut de page */
-    "html.noel .heros,html.noel .haut{position:relative}" +
-    "html.noel .heros::before,html.noel .haut::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:" + neige("#fff") + "," + neige("rgba(255,255,255,.55)") + ";background-size:240px 240px,170px 170px;animation:noel-neige 22s linear infinite}" +
-    "html.noel .heros::before{background-image:" + neige("rgba(255,255,255,.95)") + "," + neige("rgba(42,171,255,.28)") + ";opacity:.9}" +
-    "html.noel .haut::before{opacity:.35}html.noel .haut>.cadre{position:relative}" +
-    "@keyframes noel-neige{to{background-position:30px 240px,-20px 340px}}" +
+    /* cadeau au pied du ticket */
+    "html.noel .hv-ticket::after,html.noel .haut .ticket-ombre::after{content:'';position:absolute;right:-16px;bottom:-18px;width:58px;height:60px;background:" + CADEAU + " no-repeat center/contain;z-index:3;pointer-events:none;transform-origin:50% 100%;animation:noel-cadeau 3.2s ease-in-out infinite}" +
+    "@keyframes noel-cadeau{0%,70%,100%{transform:rotate(8deg)}78%{transform:rotate(-2deg) translateY(-4px)}86%{transform:rotate(12deg)}}" +
+    /* neige posée sur les boutons principaux */
+    "html.noel .cherche button,html.noel .haut .btn-demo,html.noel .entete .btn-demo,html.noel .pro .btn{position:relative}" +
+    "html.noel .cherche button::before,html.noel .haut .btn-demo::before,html.noel .entete .btn-demo::before,html.noel .pro .btn::before{content:'';position:absolute;left:12%;right:10%;top:-8px;height:13px;background:" + NEIGE_BTN + " no-repeat center/100% 100%;pointer-events:none}" +
+    /* petite forêt de sapins */
+    "html.noel .comment,html.noel .pied{position:relative}" +
+    "html.noel .comment::before,html.noel .pied::before{content:'';position:absolute;left:0;right:0;top:-55px;height:56px;background:" + FORET + " repeat-x 0 100%/300px 56px;pointer-events:none}" +
+    /* flocons qui tombent (couche fixe, ne bloque aucun clic) */
+    "#pflow-flocons{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden;contain:strict}" +
+    "#pflow-flocons i{position:absolute;top:-30px;display:block;animation:noel-tombe linear infinite;will-change:transform}" +
+    "#pflow-flocons svg{display:block;width:100%;height:100%}" +
+    "@keyframes noel-tombe{0%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(var(--x1),25vh,0) rotate(90deg)}50%{transform:translate3d(var(--x2),50vh,0) rotate(180deg)}75%{transform:translate3d(var(--x1),75vh,0) rotate(270deg)}100%{transform:translate3d(var(--x2),calc(100vh + 40px),0) rotate(360deg)}}" +
     /* un mot dans le pied de page */
     "html.noel .pied .pd-bas::after,html.noel .pied .cadre>p:last-child::after{content:' · Joyeuses fêtes 🎄'}" +
-    "@media (max-width:640px){html.noel .heros{padding-top:14px}html.noel .tete::after,html.noel .entete::after{height:24px;background-size:110px 24px}html.noel .hv-ticket::before,html.noel .haut .ticket-ombre::before{width:50px;height:35px;left:-12px;top:-16px}}" +
-    "@media (prefers-reduced-motion:reduce){html.noel .tete::after,html.noel .entete::after,html.noel .heros::before,html.noel .haut::before{animation:none}}";
+    "@media (max-width:640px){html.noel .heros{padding-top:14px}html.noel .tete::after,html.noel .entete::after{height:24px;background-size:110px 24px}html.noel .hv-ticket::before,html.noel .haut .ticket-ombre::before{width:50px;height:35px;left:-12px;top:-16px}html.noel .hv-ticket::after,html.noel .haut .ticket-ombre::after{width:44px;height:46px;right:-10px;bottom:-14px}}" +
+    "@media (prefers-reduced-motion:reduce){html.noel .tete::after,html.noel .entete::after,html.noel .hv-ticket::after,html.noel .haut .ticket-ombre::after{animation:none}#pflow-flocons{display:none}}";
 
   document.documentElement.classList.add("noel");
   var st = document.createElement("style");
   st.id = "pflow-noel";
   st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
+  /* flocons : peu nombreux, animés seulement en transform (fluide), en pause quand l'onglet est caché */
+  function flocons() {
+    if (document.getElementById("pflow-flocons") || !document.body) return;
+    try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) { }
+    var n = window.innerWidth < 700 ? 12 : 22, box = document.createElement("div"), h = "";
+    box.id = "pflow-flocons"; box.setAttribute("aria-hidden", "true");
+    for (var k = 0; k < n; k++) {
+      var t = 11 + Math.random() * 11, dur = 11 + Math.random() * 12, op = .55 + Math.random() * .4;
+      h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + t.toFixed(0) + 'px;height:' + t.toFixed(0) + 'px;opacity:' + op.toFixed(2) +
+        ';--x1:' + (Math.random() * 60 - 30).toFixed(0) + 'px;--x2:' + (Math.random() * 60 - 30).toFixed(0) + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) + 's">' + FLOCON + '</i>';
+    }
+    box.innerHTML = h;
+    document.body.appendChild(box);
+  }
+  if (document.body) flocons(); else document.addEventListener("DOMContentLoaded", flocons);
 })();
