@@ -53,7 +53,7 @@
     "html.noel .tete .marque,html.noel .entete .marque{position:relative}" +
     "html.noel .tete .marque::before,html.noel .entete .marque::before{content:'';position:absolute;width:34px;height:28px;background:" + BONNET + " no-repeat center/contain;pointer-events:none;z-index:2;transform:rotate(-24deg)}" +
     /* annuaire : le logo est le mot « PFlow » (largeur auto) -> bonnet posé sur le haut du P, penché à gauche comme le P, en % pour suivre la taille ordi / téléphone */
-    "html.noel .tete .marque::before{left:18%;top:-17%;width:27%;height:auto;aspect-ratio:48/40;transform:rotate(-16deg)}" +
+    "html.noel .tete .marque{top:3px}html.noel .tete .marque::before{left:19%;top:-22%;width:26%;height:auto;aspect-ratio:48/40;transform:rotate(-16deg)}" +
     "html.noel .entete .marque::before{left:-12px;top:-6px}" +
     /* houx sur le coin du ticket */
     "html.noel .hv-ticket::before,html.noel .haut .ticket-ombre::before{content:'';position:absolute;left:-22px;top:-24px;width:74px;height:51px;background:" + HOUX + " no-repeat center/contain;z-index:3;pointer-events:none;transform:rotate(-14deg)}" +
