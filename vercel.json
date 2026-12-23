@@ -55,6 +55,18 @@
       "destination": "https://order.pflow.fr/js/accueil-v3-restos.js"
     },
     {
+      "source": "/js/offres-client.js",
+      "destination": "https://order.pflow.fr/js/offres-client.js"
+    },
+    {
+      "source": "/sw-offres.js",
+      "destination": "https://order.pflow.fr/sw-offres.js"
+    },
+    {
+      "source": "/wallet/:chemin*",
+      "destination": "https://order.pflow.fr/wallet/:chemin*"
+    },
+    {
       "source": "/js/vendor/leaflet/:f*",
       "destination": "https://order.pflow.fr/js/vendor/leaflet/:f*"
     },
