@@ -17,6 +17,5 @@ var INFOS_LEGALES={
   directeur:"Jules Pauwels",           /* prenom et nom du directeur de la publication */
   prix:"nets, TVA non applicable (article 293 B du CGI)",                /* CGV : "nets, TVA non applicable (article 293 B du CGI)" ou "hors taxes, TVA en sus au taux en vigueur" */
   moyenPaiement:"carte bancaire, prélèvement SEPA ou virement",       /* CGV : ex. "virement ou prélèvement SEPA" */
-  mediateur:"",                         /* A COMPLETER : nom, adresse postale et site du mediateur de la consommation choisi par PFlow */
   tribunal:"le tribunal mixte de commerce de Pointe-à-Pitre"             /* CGV : ex. "le tribunal mixte de commerce de Pointe-à-Pitre" */
 };
