@@ -5,7 +5,6 @@
 ## Pour les clients : où commander
 - [Bunbo](https://order.pflow.fr/c/bunbo) : cantine vietnamienne à Jarry, Baie-Mahault. Du lundi au vendredi, 11h30 à 14h30. À emporter ou en livraison.
 - [Mexico](https://order.pflow.fr/c/mexico) : restaurant mexicain à Sainte-Rose (ZAC de Nolivier). Tous les jours, 11h30 à 15h et 18h30 à 22h. À emporter ou en livraison.
-- [Cookies An Nou](https://order.pflow.fr/c/cookies-an-nou) : cookies livrés dans les entreprises le matin, à Jarry (mardi, mercredi, vendredi), Dothémare (mardi, vendredi) et Sainte-Anne bourg (jeudi).
 - La liste à jour de tous les restos : https://www.pflow.fr/
 - Livraison autour de Jarry et de Sainte-Rose : 4,50 € jusqu'à 3 km, puis 1 € par kilomètre, jusqu'à 15 km, avec 0,99 € de frais de service.
 - Aucune application à installer.
