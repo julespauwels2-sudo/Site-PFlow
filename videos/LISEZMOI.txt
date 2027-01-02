@@ -3,10 +3,8 @@ VIDÉOS DU SITE PFLOW (page d'accueil)
 Déposer les fichiers ici, avec EXACTEMENT ces noms. Tant qu'un fichier manque,
 le site affiche son emplacement [entre crochets] : rien ne casse.
 
-Bloc « Ils l'utilisent déjà » (réels verticaux 9:16) :
-  cookies-an-nou.mp4   + cookies-an-nou.webp   (en place le 12/11/2026)
+Réels clients gardés, plus affichés depuis le 02/01/2027 (bloc « Ils l'utilisent déjà » retiré) :
   mexico.mp4           + mexico.webp     (en place le 12/11/2026)
-  ag-pizza.mp4         + ag-pizza.webp   (en place le 12/11/2026)
   bunbo.mp4            + bunbo.webp      (en place le 09/12/2026, réel motion design)
 
 Bloc « Avec PFlow, c'est simple » (vidéo de démo Mint Bun, en boucle, sans son) :

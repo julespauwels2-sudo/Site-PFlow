@@ -3,12 +3,12 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:slug(bunbo|mexico|ag-pizza)",
+      "source": "/:slug(bunbo|mexico)",
       "destination": "https://order.pflow.fr/nouveau/:slug",
       "permanent": false
     },
     {
-      "source": "/cookies-an-nou",
+      "source": "/:slug(cookies-an-nou|ag-pizza)",
       "destination": "/",
       "permanent": false
     },
