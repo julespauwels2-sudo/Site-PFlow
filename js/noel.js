@@ -1,6 +1,6 @@
 /* PFlow : petite déco de Noël (guirlande, bonnet, houx, neige légère, « Joyeuses fêtes »).
    Même fichier dans Pflow-Crm/repo/js/noel.js (annuaire pflow.fr) et Site-PFlow/js/noel.js (page restaurateurs).
-   - S'allume tout seul du 1er décembre au 6 janvier (heure de Guadeloupe), puis s'éteint sans rien toucher.
+   - S'allume tout seul du 1er décembre au 1er janvier inclus (heure de Guadeloupe), puis s'éteint sans rien toucher.
    - Pour tester : ?noel=1 (forcer) ou ?noel=0 (couper).
    - Pour la retirer pour de bon : supprimer ce fichier et la ligne <script src="/js/noel.js"> de la page.
    Rien que du décor : aucun clic, aucun texte de la page, aucune page de commande des restos n'est touché. */
@@ -8,7 +8,7 @@
   try {
     var f = /[?&]noel=([01])/.exec(location.search);
     var d = new Date(Date.now() - 4 * 3600e3), m = d.getUTCMonth() + 1, j = d.getUTCDate();
-    var periode = (m === 12) || (m === 1 && j <= 6);
+    var periode = (m === 12) || (m === 1 && j === 1);
     if (f ? f[1] !== "1" : !periode) return;
   } catch (e) { return; }
 
