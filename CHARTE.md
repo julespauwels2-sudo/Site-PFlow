@@ -50,7 +50,7 @@
 - Les 15 règles actives les plus fréquentes sont injectées dans les consignes de l'agent à chaque génération ; au-delà, le CRM propose de les regrouper.
 - Chiffres : uniquement des chiffres vrais (clients réels, prix réels). Les exemples de calcul sont signalés comme exemples.
 - Faits produit validés : 49 €/mois · 0 % de commission · sans engagement · installation faite par Jules · inclus : prise de commande WhatsApp 24h/24, mini-site aux couleurs du resto, tableau de bord des commandes · **options payantes :** gestion du stock, relance des paniers, avis Google (d'autres à venir).
-- Clients affichables : **Cookies an nou, Mexico (Sainte-Rose), AG Pizza.** Ne jamais afficher un resto qui n'est pas client ou n'a pas donné son accord.
+- Clients affichables : **Cookies an nou, Mexico (Sainte-Rose).** Ne jamais afficher un resto qui n'est pas client ou n'a pas donné son accord.
 
 ## 3. Couleurs
 
