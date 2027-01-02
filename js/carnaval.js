@@ -1,15 +1,14 @@
 /* PFlow : thème carnaval de Guadeloupe (coiffe sur le P, ruban madras, confettis et serpentins à l'arrivée).
    Même fichier dans Pflow-Crm/repo/js/carnaval.js (annuaire pflow.fr) et Site-PFlow/js/carnaval.js (page restaurateurs).
    - S'allume tout seul du 5 janvier au 10 février 2027 inclus (mercredi des Cendres, heure de Guadeloupe), puis s'éteint.
-   - Pour tester : ?carnaval=a (coiffe de plumes), ?carnaval=b (couronne du roi Vaval), ?carnaval=0 (couper).
+   - Pour tester : ?carnaval=1 (forcer) ou ?carnaval=0 (couper).
    Rien que du décor : aucun clic bloqué, aucune page de commande des restos touchée. */
 (function () {
-  var f, V;
+  var f;
   try {
-    f = /[?&]carnaval=([0ab])/.exec(location.search);
+    f = /[?&]carnaval=([01])/.exec(location.search);
     var d = new Date(Date.now() - 4 * 3600e3), jour = d.toISOString().slice(0, 10);
     if (f ? f[1] === "0" : !(jour >= "2027-01-05" && jour <= "2027-02-10")) return;
-    V = f ? f[1] : "a";
   } catch (e) { return; }
 
   function svg(s) { return 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")'; }
@@ -26,18 +25,15 @@
       '<path d="M40 48V' + (52 - h * .55) + '" stroke="' + N + '" stroke-width="1.200" opacity=".55"/><ellipse cx="40" cy="' + (52 - h * .7) + '" rx="2.800" ry="4" fill="' + o + '"/></g>';
   }
   var PLUMES = MOTIF + plume(-66, 36, G, J) + plume(66, 36, G, J) + plume(-44, 42, B, "#fff") + plume(44, 42, B, "#fff") + plume(-22, 46, J, K) + plume(22, 46, J, K) + plume(0, 50, R, J) + BANDEAU;
-  var COURONNE = MOTIF + '<path d="M20 50L13 20L28 33L40 9L52 33L67 20L60 50Q40 42 20 50z" fill="' + J + '" stroke="' + N + '" stroke-width="2.400" stroke-linejoin="round"/>' +
-    [[13, 18, R], [40, 8, K], [67, 18, B]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.500" fill="' + p[2] + '" stroke="' + N + '" stroke-width="1.800"/>'; }).join("") +
-    '<path d="M40 26l4 6-4 6-4-6z" fill="' + G + '" stroke="' + N + '" stroke-width="1.400"/>' + BANDEAU;
-  var COIFFE = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60">' + (V === "b" ? COURONNE : PLUMES) + '</svg>');
+  var COIFFE = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60">' + PLUMES + '</svg>');
 
   var css =
     "html.carnaval .tete .marque,html.carnaval .entete .marque{position:relative}" +
     "html.carnaval .tete .marque{top:4px}" +
     "html.carnaval .marque::before{content:'';position:absolute;aspect-ratio:80/60;background:" + COIFFE + " no-repeat center/contain;pointer-events:none;z-index:2;transform:rotate(-16deg)}" +
-    "html.carnaval .tete .marque::before{" + (V === "b" ? "left:13%;top:-27%;width:31%" : "left:11%;top:-32%;width:38%") + "}" +
-    "@media (min-width:641px){html.carnaval .tete .marque{top:7px}html.carnaval .tete .marque::before{" + (V === "b" ? "left:14%;top:-22%;width:29%" : "left:12%;top:-26%;width:35%") + "}}" +
-    "html.carnaval .entete .marque{top:3px}html.carnaval .entete .marque::before{" + (V === "b" ? "left:7px;top:-13px;width:33px" : "left:3px;top:-14px;width:40px") + "}" +
+    "html.carnaval .tete .marque::before{left:11%;top:-32%;width:38%}" +
+    "@media (min-width:641px){html.carnaval .tete .marque{top:7px}html.carnaval .tete .marque::before{left:12%;top:-26%;width:35%}}" +
+    "html.carnaval .entete .marque{top:3px}html.carnaval .entete .marque::before{left:3px;top:-14px;width:40px}" +
     /* ruban madras sous l'en-tête */
     "html.carnaval .tete,html.carnaval .entete{position:relative}" +
     "html.carnaval .tete::after,html.carnaval .entete::after{content:'';position:absolute;left:0;right:0;top:100%;height:8px;background:" + RUBAN + " 0 0/16px 16px;pointer-events:none;z-index:3}" +
